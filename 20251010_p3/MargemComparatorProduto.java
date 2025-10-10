@@ -1,9 +1,6 @@
 import java.util.Comparator;
 
-/**
- * Comparator que mantém a ordenação por seção, prateleira e tipo e, dentro
- * de cada tipo, posiciona primeiro os produtos com maior margem de lucro.
- */
+
 public class MargemComparatorProduto implements Comparator<Produto> {
 
     @Override
