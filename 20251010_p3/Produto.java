@@ -12,6 +12,7 @@ public class Produto implements Comparable<Produto> {
         this.tipoProduto = tipoProduto;
         this.secao = secao;
         this.margin = margin;
+        this.prateleira = prateleira;
     }
 
     public int getIdProduto() {
@@ -68,15 +69,46 @@ public class Produto implements Comparable<Produto> {
                 "idProduto=" + idProduto +
                 ", nome='" + nome + '\'' +
                 ", tipoProduto='" + tipoProduto + '\'' +
-                ", secao=" + secao.getNome() +
+                ", secao=" + (secao != null ? secao.getNome() : "-") +
                 ", margin=" + margin +
-                ", prateleira=" + prateleira.getLetra() +
+                ", prateleira=" + (prateleira != null ? prateleira.getLetra() : "-") +
                 '}';
     }
 
     @Override
     public int compareTo(Produto o) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'compareTo'");
+        if (o == null) {
+            return -1;
+        }
+
+        String nomeSecaoAtual = this.secao != null ? this.secao.getNome() : "";
+        String nomeSecaoOutro = o.getSecao() != null ? o.getSecao().getNome() : "";
+        int comparacao = nomeSecaoAtual.compareToIgnoreCase(nomeSecaoOutro);
+        if (comparacao != 0) {
+            return comparacao;
+        }
+
+        String letraPrateleiraAtual = this.prateleira != null ? this.prateleira.getLetra() : "";
+        String letraPrateleiraOutro = o.getPrateleira() != null ? o.getPrateleira().getLetra() : "";
+        comparacao = letraPrateleiraAtual.compareToIgnoreCase(letraPrateleiraOutro);
+        if (comparacao != 0) {
+            return comparacao;
+        }
+
+        String tipoAtual = this.tipoProduto != null ? this.tipoProduto : "";
+        String tipoOutro = o.getTipoProduto() != null ? o.getTipoProduto() : "";
+        comparacao = tipoAtual.compareToIgnoreCase(tipoOutro);
+        if (comparacao != 0) {
+            return comparacao;
+        }
+
+        String nomeAtual = this.nome != null ? this.nome : "";
+        String nomeOutro = o.getNome() != null ? o.getNome() : "";
+        comparacao = nomeAtual.compareToIgnoreCase(nomeOutro);
+        if (comparacao != 0) {
+            return comparacao;
+        }
+
+        return Integer.compare(this.idProduto, o.getIdProduto());
     }
 }

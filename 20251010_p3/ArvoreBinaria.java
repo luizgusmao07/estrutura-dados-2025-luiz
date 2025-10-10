@@ -177,7 +177,7 @@ public class ArvoreBinaria<T extends Comparable<T>> implements Arvore<T> {
      */
     private void imprimePreFixadoRecursivo(NodoArvore<T> no) {
         if (no != null) {
-            System.out.print(no.objeto + " ");
+            System.out.println("- " + no.objeto);
             imprimePreFixadoRecursivo(no.filhoEsquerda);
             imprimePreFixadoRecursivo(no.filhoDireita);
         }
@@ -201,7 +201,7 @@ public class ArvoreBinaria<T extends Comparable<T>> implements Arvore<T> {
         if (no != null) {
             imprimePosFixadoRecursivo(no.filhoEsquerda);
             imprimePosFixadoRecursivo(no.filhoDireita);
-            System.out.print(no.objeto + " ");
+            System.out.println("- " + no.objeto);
         }
     }
 
@@ -221,7 +221,7 @@ public class ArvoreBinaria<T extends Comparable<T>> implements Arvore<T> {
     private void imprimeEmOrdemRecursivo(NodoArvore<T> no) {
         if (no != null) {
             imprimeEmOrdemRecursivo(no.filhoEsquerda);
-            System.out.print(no.objeto + " ");
+            System.out.println("- " + no.objeto);
             imprimeEmOrdemRecursivo(no.filhoDireita);
         }
     }
